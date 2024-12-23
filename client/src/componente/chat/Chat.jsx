@@ -1,10 +1,8 @@
 import { useState, useEffect, useRef } from 'react';
-import { useLocation } from 'react-router-dom';
+import PropTypes from 'prop-types';
 import "./chat.css";
 
-const Chat = () => {
-  const location = useLocation();
-  const username = location.state?.username ?? 'Anónimo';
+const Chat = ({ username }) => {
   const [messages, setMessages] = useState([]);
   const [input, setInput] = useState('');
   const socketRef = useRef(null);
@@ -53,7 +51,7 @@ const Chat = () => {
   const getColorForUser = (user) => {
     const colors = [
       '#FFC857', '#E9724C', '#C5283D', '#481D24', '#255F85',
-      '#64B6AC', '#3D5A80', '#98C1D9', '#EE6C4D', '#293241'
+      '#64B6AC', '#3D5A80', '#44afee', '#EE6C4D', '#293241'
     ];
     const hash = user.split('').reduce((acc, char) => acc + char.charCodeAt(0), 0);
     return colors[hash % colors.length];
@@ -80,6 +78,10 @@ const Chat = () => {
       </form>
     </div>
   );
+};
+
+Chat.propTypes = {
+  username: PropTypes.string.isRequired,
 };
 
 export default Chat;
